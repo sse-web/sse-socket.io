@@ -14,7 +14,7 @@
       "branch": "main",
       "path": "socket-server/module.mjs",
       "namespace": "/focusflow",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "chatly",
