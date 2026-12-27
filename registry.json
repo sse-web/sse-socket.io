@@ -2,7 +2,7 @@
   "modules": [
     {
       "id": "kanban",
-      "repo": "sseuniverse/kanban",
+      "repo": "sse-web/sse-kanban",
       "branch": "master",
       "path": "socket-server/module.mjs",
       "namespace": "/kanban",
