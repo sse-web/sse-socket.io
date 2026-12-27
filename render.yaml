@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: sse-socket-io
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: https://sse-kanban.vercel.app
+      - key: SOCKET_AUTH_SECRET
+        sync: false
+      - key: INTERNAL_EMIT_SECRET
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: REQUIRE_AUTH
+        value: "false"

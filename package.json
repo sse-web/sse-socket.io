@@ -1,0 +1,19 @@
+{
+  "name": "sse-socket-io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "sync": "node sync.mjs",
+    "build": "node sync.mjs && npm install",
+    "start": "node hub.mjs",
+    "dev": "node --watch hub.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "socket.io": "^4.8.3"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "modules": [
+    {
+      "id": "kanban",
+      "repo": "sseuniverse/kanban",
+      "branch": "master",
+      "path": "socket-server/module.mjs",
+      "namespace": "/kanban",
+      "enabled": true
+    },
+    {
+      "id": "focusflow",
+      "repo": "sse-web/focusflow",
+      "branch": "main",
+      "path": "socket-server/module.mjs",
+      "namespace": "/focusflow",
+      "enabled": false
+    },
+    {
+      "id": "chatly",
+      "repo": "sse-web/chatly",
+      "branch": "main",
+      "path": "socket-server/module.mjs",
+      "namespace": "/chat",
+      "enabled": false
+    }
+  ]
+}
