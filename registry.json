@@ -6,7 +6,8 @@
       "branch": "master",
       "path": "socket-server/module.mjs",
       "namespace": "/kanban",
-      "enabled": true
+      "enabled": true,
+      "envPath": ".env.example"
     },
     {
       "id": "focusflow",
@@ -14,15 +15,18 @@
       "branch": "main",
       "path": "socket-server/module.mjs",
       "namespace": "/focusflow",
-      "enabled": true
+      "enabled": true,
+      "envPath": ".env.example"
     },
     {
-      "id": "chatly",
-      "repo": "sse-web/chatly",
+      "id": "connect",
+      "repo": "sse-web/sse-connect",
       "branch": "main",
-      "path": "socket-server/module.mjs",
+      "path": "server/module.mjs",
       "namespace": "/chat",
-      "enabled": false
+      "enabled": true,
+      "envPath": "server/.env.example",
+      "envPrefix": "CHAT"
     }
   ]
 }

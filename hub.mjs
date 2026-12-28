@@ -192,6 +192,22 @@ function attachAuthMiddleware(nsp, mod) {
   });
 }
 
+// Gives a module PREFIX_KEY (any letter case, e.g. Chat_KEY) as KEY, else the shared KEY
+function moduleEnv({ id, envPrefix, envKeys = [] }) {
+  const env = { ...process.env };
+  const byName = new Map(Object.entries(process.env).map(([k, v]) => [k.toUpperCase(), v]));
+  const missing = [];
+  for (const key of envKeys) {
+    const upper = key.toUpperCase();
+    const full = upper.startsWith(`${envPrefix}_`) ? upper : `${envPrefix}_${upper}`;
+    const value = byName.get(full) || byName.get(upper);
+    if (value) env[key] = value;
+    else missing.push(full);
+  }
+  if (missing.length) console.warn(`[hub] ${id}: not set: ${missing.join(", ")}`);
+  return env;
+}
+
 async function mountModules() {
   const manifestPath = path.join(process.cwd(), "modules", "manifest.json");
   if (!fs.existsSync(manifestPath)) {
@@ -212,7 +228,7 @@ async function mountModules() {
       const nsp = io.of(namespace);
       attachAuthMiddleware(nsp, { ...meta, requireAuth: mod.requireAuth });
 
-      const result = (await register(nsp, { io, env: process.env, verifySocketToken })) || {};
+      const result = (await register(nsp, { io, env: moduleEnv(meta), verifySocketToken })) || {};
       loadedModules.push({
         id: meta.id,
         repo: meta.repo,
