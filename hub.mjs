@@ -192,17 +192,18 @@ function attachAuthMiddleware(nsp, mod) {
   });
 }
 
-// Gives a module PREFIX_KEY (any letter case, e.g. Chat_KEY) as KEY, else the shared KEY
-function moduleEnv({ id, envPrefix, envKeys = [] }) {
+// Gives a module CHAT_KEY or KEY_CHAT (any letter case) as KEY, else the shared KEY
+function moduleEnv({ id, envPrefix: tag, envKeys = [] }) {
   const env = { ...process.env };
   const byName = new Map(Object.entries(process.env).map(([k, v]) => [k.toUpperCase(), v]));
   const missing = [];
   for (const key of envKeys) {
     const upper = key.toUpperCase();
-    const full = upper.startsWith(`${envPrefix}_`) ? upper : `${envPrefix}_${upper}`;
-    const value = byName.get(full) || byName.get(upper);
+    const tagged = upper.startsWith(`${tag}_`) || upper.endsWith(`_${tag}`);
+    const names = tagged ? [upper] : [`${tag}_${upper}`, `${upper}_${tag}`, upper];
+    const value = names.map((n) => byName.get(n)).find(Boolean);
     if (value) env[key] = value;
-    else missing.push(full);
+    else missing.push(tagged ? upper : `${tag}_${upper} (or ${upper}_${tag})`);
   }
   if (missing.length) console.warn(`[hub] ${id}: not set: ${missing.join(", ")}`);
   return env;

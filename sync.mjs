@@ -48,7 +48,7 @@ async function fetchLatestSha(repo, branch) {
 }
 
 // Never turns CHAT_X into CHAT_CHAT_X
-const prefixed = (prefix, key) => (key.toUpperCase().startsWith(`${prefix}_`) ? key : `${prefix}_${key}`);
+const prefixed = (prefix, key) => (key.toUpperCase().startsWith(`${prefix}_`) || key.toUpperCase().endsWith(`_${prefix}`) ? key : `${prefix}_${key}`);
 
 // Adds PREFIX_KEY entries to render.yaml and lists them in .env.example
 function writeEnvSchema(manifest) {
@@ -61,7 +61,7 @@ function writeEnvSchema(manifest) {
     for (const k of envKeys) {
       const key = prefixed(envPrefix, k);
       // envVars is the last block in render.yaml, so appending is safe
-      if (!new RegExp(`key: ${key}\\s*$`, "mi").test(yaml)) yaml += `      - key: ${key}\n        sync: false\n`;
+      if (!new RegExp(`key: (${key}|${k}_${envPrefix})\\s*$`, "mi").test(yaml)) yaml += `      - key: ${key}\n        sync: false\n`;
     }
   }
   fs.writeFileSync(file, yaml);
